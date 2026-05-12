@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>教学内容分析 - "讲好中国故事"</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js">
+    </script>
+    <style>
+        :root {
+            --bg: #f7f5f2;
+            --card-bg: #ffffff;
+            --text: #2c3e50;
+            --text-light: #5a6c7d;
+            --text-muted: #7b8a96;
+            --primary: #1a4b5e;
+            --primary-light: #e8f2f5;
+            --accent1: #c87d5c;
+            --accent1-light: #fdf3ee;
+            --accent2: #3d8b7e;
+            --accent2-light: #eaf7f4;
+            --accent3: #6b5b7b;
+            --accent3-light: #f3f0f7;
+            --gold: #b8945a;
+            --gold-light: #fdf8f1;
+            --border: #e8e4df;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.12);
+            --radius-sm: 10px;
+            --radius: 16px;
+            --radius-lg: 20px;
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            min-height: 100vh;
+        }
+
+        /* 背景装饰 */
+        body::before {
+            content: '';
+            position: fixed;
+            top: -180px;
+            right: -120px;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(61, 139, 126, 0.06) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        body::after {
+            content: '';
+            position: fixed;
+            bottom: -160px;
+            left: -100px;
+            width: 450px;
+            height: 450px;
+            background: radial-gradient(circle, rgba(200, 125, 92, 0.05) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .page-wrapper {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 32px 24px 48px;
+        }
+
+        /* ========== Header ========== */
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 36px 28px 32px;
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            position: relative;
+            overflow: hidden;
+        }
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent2), var(--accent1), var(--gold));
+            border-radius: 2px;
+        }
+        .header .badge {
+            display: inline-block;
+            background: var(--accent2-light);
+            color: var(--accent2);
+            font-size: 13px;
+            font-weight: 600;
+            padding: 6px 16px;
+            border-radius: 20px;
+            letter-spacing: 0.04em;
+            margin-bottom: 14px;
+        }
+        .header h1 {
+            font-size: clamp(1.6rem, 3vw, 2.2rem);
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: 0.02em;
+            margin-bottom: 6px;
+        }
+        .header .subtitle {
+            font-size: 1.05rem;
+            color: var(--text-light);
+            font-weight: 400;
+        }
+        .header .subtitle span {
+            color: var(--accent1);
+            font-weight: 600;
+        }
+
+        /* ========== 通用卡片 ========== */
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            padding: 28px 26px;
+            transition: var(--transition);
+            border: 1px solid transparent;
+        }
+        .card:hover {
+            box-shadow: var(--shadow-md);
+            border-color: var(--border);
+        }
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .card-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            flex-shrink: 0;
+        }
+        .card-icon.icon-blue {
+            background: #e8f2f7;
+            color: #1a4b5e;
+        }
+        .card-icon.icon-coral {
+            background: #fdf3ee;
+            color: #c87d5c;
+        }
+        .card-icon.icon-teal {
+            background: #eaf7f4;
+            color: #3d8b7e;
+        }
+        .card-icon.icon-purple {
+            background: #f3f0f7;
+            color: #6b5b7b;
+        }
+        .card-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: 0.01em;
+        }
+        .card-subtitle {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        /* ========== 网格布局 ========== */
+        .grid-2col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+        .grid-full {
+            margin-bottom: 24px;
+        }
+
+        /* ========== 雷达图容器 ========== */
+        .radar-container {
+            position: relative;
+            width: 100%;
+            max-width: 540px;
+            margin: 0 auto;
+            padding: 10px 0;
+        }
+        .radar-container canvas {
+            display: block;
+            max-height: 460px;
+        }
+        .legend-note {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+        .legend-note .dot {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-right: 5px;
+            vertical-align: middle;
+            position: relative;
+            top: -1px;
+        }
+        .dot.dot-coral {
+            background: #c87d5c;
+        }
+
+        /* ========== 知识定位 - 流程图 ========== */
+        .flow-row {
+            display: flex;
+            align-items: stretch;
+            gap: 0;
+            position: relative;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .flow-node {
+            flex: 1 1 200px;
+            min-width: 180px;
+            max-width: 280px;
+            background: #fafaf8;
+            border: 2px solid var(--border);
+            border-radius: var(--radius);
+            padding: 22px 18px;
+            text-align: center;
+            position: relative;
+            transition: var(--transition);
+            z-index: 1;
+        }
+        .flow-node:hover {
+            border-color: #c5bfb5;
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+            z-index: 2;
+        }
+        .flow-node.node-input {
+            border-left: 4px solid var(--accent2);
+            background: linear-gradient(180deg, #fafdfc 0%, #f7faf9 100%);
+        }
+        .flow-node.node-core {
+            border-top: 4px solid var(--gold);
+            background: linear-gradient(180deg, #fffefb 0%, #fdfaf5 100%);
+            z-index: 3;
+            flex: 1.2 1 220px;
+            max-width: 300px;
+        }
+        .flow-node.node-output {
+            border-right: 4px solid var(--accent1);
+            background: linear-gradient(180deg, #fefcfb 0%, #fdf8f6 100%);
+        }
+        .flow-arrow-group {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            width: 50px;
+            position: relative;
+            z-index: 0;
+        }
+        .flow-arrow-svg {
+            width: 40px;
+            height: 40px;
+            flex-shrink: 0;
+        }
+        .flow-node .node-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: var(--text-muted);
+        }
+        .flow-node.node-input .node-label {
+            color: var(--accent2);
+        }
+        .flow-node.node-core .node-label {
+            color: var(--gold);
+        }
+        .flow-node.node-output .node-label {
+            color: var(--accent1);
+        }
+        .flow-node .node-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 6px;
+        }
+        .flow-node .node-desc {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            line-height: 1.5;
+        }
+        .flow-node .node-tag {
+            display: inline-block;
+            font-size: 0.75rem;
+            padding: 3px 10px;
+            border-radius: 12px;
+            margin-top: 8px;
+            font-weight: 500;
+        }
+        .tag-input {
+            background: #eaf7f4;
+            color: #2d6b5e;
+        }
+        .tag-core {
+            background: #fdf8f1;
+            color: #8b6d3b;
+        }
+        .tag-output {
+            background: #fdf3ee;
+            color: #a05d3d;
+        }
+
+        /* 底部融合条 */
+        .fusion-bar {
+            text-align: center;
+            margin-top: 20px;
+            padding: 14px 20px;
+            background: linear-gradient(90deg, #eaf7f4 0%, #fdf8f1 50%, #fdf3ee 100%);
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--primary);
+            letter-spacing: 0.03em;
+        }
+        .fusion-bar span {
+            color: var(--accent3);
+            font-weight: 700;
+        }
+
+        /* ========== 教材分析 - 闭环图 ========== */
+        .loop-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0;
+            flex-wrap: wrap;
+            padding: 20px 0;
+            position: relative;
+        }
+        .loop-node {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-weight: 700;
+            position: relative;
+            transition: var(--transition);
+            box-shadow: var(--shadow-sm);
+            cursor: default;
+        }
+        .loop-node:hover {
+            box-shadow: var(--shadow-lg);
+            transform: scale(1.05);
+            z-index: 3;
+        }
+        .loop-node.node-input-loop {
+            background: linear-gradient(135deg, #e8f4f1 0%, #d0ebe5 100%);
+            color: #1a4b5e;
+            border: 3px solid #b8d9d1;
+        }
+        .loop-node.node-internalize {
+            background: linear-gradient(135deg, #f3eff7 0%, #e8e2f0 100%);
+            color: #4a3a5e;
+            border: 3px solid #d1c7dd;
+        }
+        .loop-node.node-output-loop {
+            background: linear-gradient(135deg, #fef3ee 0%, #fce5db 100%);
+            color: #5a3020;
+            border: 3px solid #f0c9b5;
+        }
+        .loop-node .loop-icon {
+            font-size: 28px;
+            margin-bottom: 4px;
+        }
+        .loop-node .loop-title {
+            font-size: 0.9rem;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+        .loop-node .loop-subtitle {
+            font-size: 0.7rem;
+            font-weight: 400;
+            opacity: 0.75;
+            margin-top: 2px;
+        }
+        .loop-arrow-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            flex-shrink: 0;
+        }
+        .loop-arrow-svg {
+            width: 48px;
+            height: 48px;
+        }
+        /* 阶段标签 */
+        .phase-labels {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            margin-top: 16px;
+            flex-wrap: wrap;
+        }
+        .phase-tag {
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 6px 16px;
+            border-radius: 16px;
+            letter-spacing: 0.03em;
+        }
+        .phase-tag.phase1 {
+            background: #e8f4f1;
+            color: #1a4b5e;
+        }
+        .phase-tag.phase2 {
+            background: #fef3ee;
+            color: #5a3020;
+        }
+
+        /* ========== 响应式 ========== */
+        @media (max-width: 900px) {
+            .grid-2col {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+            .flow-row {
+                flex-direction: column;
+                align-items: center;
+                gap: 8px;
+            }
+            .flow-node {
+                max-width: 100%;
+                width: 100%;
+            }
+            .flow-node.node-core {
+                max-width: 100%;
+            }
+            .flow-arrow-group {
+                transform: rotate(90deg);
+                width: auto;
+                margin: 4px 0;
+            }
+            .loop-container {
+                gap: 12px;
+            }
+            .loop-arrow-wrapper {
+                transform: rotate(90deg);
+                width: auto;
+                margin: 4px 0;
+            }
+            .loop-node {
+                width: 110px;
+                height: 110px;
+            }
+            .loop-node .loop-title {
+                font-size: 0.78rem;
+            }
+            .phase-labels {
+                gap: 24px;
+            }
+            .radar-container {
+                max-width: 100%;
+            }
+            .radar-container canvas {
+                max-height: 340px;
+            }
+        }
+        @media (max-width: 480px) {
+            .page-wrapper {
+                padding: 16px 10px 32px;
+            }
+            .card {
+                padding: 18px 14px;
+            }
+            .header {
+                padding: 22px 16px 24px;
+            }
+            .header h1 {
+                font-size: 1.3rem;
+            }
+            .loop-node {
+                width: 90px;
+                height: 90px;
+            }
+            .loop-node .loop-title {
+                font-size: 0.7rem;
+            }
+            .loop-node .loop-subtitle {
+                font-size: 0.65rem;
+            }
+            .loop-arrow-svg {
+                width: 32px;
+                height: 32px;
+            }
+            .flow-arrow-svg {
+                width: 28px;
+                height: 28px;
+            }
+            .radar-container canvas {
+                max-height: 280px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="page-wrapper">
+
+        <!-- ==================== Header ==================== -->
+        <header class="header">
+            <div class="badge">📘 高职核心基础课</div>
+            <h1>教学内容分析</h1>
+            <p class="subtitle">以<span>"讲好中国故事"</span>为核心 · 语言学习与思政育人融合</p>
+        </header>
+
+        <!-- ==================== Section 1: 课程定位 - 雷达图 ==================== -->
+        <div class="grid-full">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon icon-blue">🎯</div>
+                    <div>
+                        <div class="card-title">课程定位 · 多维能力雷达图</div>
+                        <div class="card-subtitle">高职核心基础课，兼具工具性与人文性，对接湖北文旅数字化转型</div>
+                    </div>
+                </div>
+                <div class="radar-container">
+                    <canvas id="radarChart" aria-label="课程定位多维能力雷达图"></canvas>
+                </div>
+                <div class="legend-note">
+                    <span><span class="dot dot-coral"></span> 课程侧重评分（满分5分）</span>
+                    <span>📐 7个维度全面展示课程定位</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== Section 2 & 3: 两列布局 ==================== -->
+        <div class="grid-2col">
+            <!-- 知识定位 - 流程图 -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon icon-teal">📖</div>
+                    <div>
+                        <div class="card-title">知识定位 · 融合转化流程</div>
+                        <div class="card-subtitle">阅读+实践融合课，语言输入→文化传播输出</div>
+                    </div>
+                </div>
+                <div class="flow-row">
+                    <!-- 语言输入 -->
+                    <div class="flow-node node-input">
+                        <div class="node-label">📥 语言输入</div>
+                        <div class="node-title">李子柒案例学习</div>
+                        <div class="node-desc">掌握<strong>文化类词汇/句型</strong>，理解中国故事的国际化表达</div>
+                        <span class="node-tag tag-input">文化词汇积累</span>
+                    </div>
+                    <!-- 箭头 -->
+                    <div class="flow-arrow-group">
+                        <svg class="flow-arrow-svg" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="arrowGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#3d8b7e"/>
+                                    <stop offset="100%" stop-color="#b8945a"/>
+                                </linearGradient>
+                            </defs>
+                            <path d="M5 20 L28 20" stroke="url(#arrowGrad1)" stroke-width="3" stroke-linecap="round"/>
+                            <polygon points="28,20 20,13 20,27" fill="#b8945a"/>
+                        </svg>
+                    </div>
+                    <!-- 核心 -->
+                    <div class="flow-node node-core">
+                        <div class="node-label">⭐ 核心转化</div>
+                        <div class="node-title">讲好中国故事</div>
+                        <div class="node-desc">语言学习与<strong>思政育人</strong>深度融合，实现知识内化</div>
+                        <span class="node-tag tag-core">阅读+实践融合</span>
+                    </div>
+                    <!-- 箭头 -->
+                    <div class="flow-arrow-group">
+                        <svg class="flow-arrow-svg" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="arrowGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#b8945a"/>
+                                    <stop offset="100%" stop-color="#c87d5c"/>
+                                </linearGradient>
+                            </defs>
+                            <path d="M5 20 L28 20" stroke="url(#arrowGrad2)" stroke-width="3" stroke-linecap="round"/>
+                            <polygon points="28,20 20,13 20,27" fill="#c87d5c"/>
+                        </svg>
+                    </div>
+                    <!-- 文化输出 -->
+                    <div class="flow-node node-output">
+                        <div class="node-label">📤 文化输出</div>
+                        <div class="node-title">武汉文化短视频创作</div>
+                        <div class="node-desc">以<strong>短视频创作为载体</strong>，完成文化传播输出转化</div>
+                        <span class="node-tag tag-output">实践产出</span>
+                    </div>
+                </div>
+                <div class="fusion-bar">
+                    🔗 融合特色：<span>语言学习</span> × <span>思政育人</span> · 学用结合、知行合一
+                </div>
+            </div>
+
+            <!-- 教材分析 - 闭环图 -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon icon-purple">🔄</div>
+                    <div>
+                        <div class="card-title">教材分析 · 学习闭环模型</div>
+                        <div class="card-subtitle">"输入—内化—输出"循环，契合高职英语教学要求</div>
+                    </div>
+                </div>
+                <div class="loop-container">
+                    <!-- 输入节点 -->
+                    <div class="loop-node node-input-loop">
+                        <span class="loop-icon">📥</span>
+                        <span class="loop-title">输入</span>
+                        <span class="loop-subtitle">Understand<br>China's Story</span>
+                    </div>
+                    <!-- 箭头1 -->
+                    <div class="loop-arrow-wrapper">
+                        <svg class="loop-arrow-svg" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="loopGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#3d8b7e"/>
+                                    <stop offset="100%" stop-color="#6b5b7b"/>
+                                </linearGradient>
+                            </defs>
+                            <path d="M4 24 L34 24" stroke="url(#loopGrad1)" stroke-width="3" stroke-linecap="round"/>
+                            <polygon points="34,24 25,17 25,31" fill="#6b5b7b"/>
+                        </svg>
+                    </div>
+                    <!-- 内化节点 -->
+                    <div class="loop-node node-internalize">
+                        <span class="loop-icon">🧠</span>
+                        <span class="loop-title">内化</span>
+                        <span class="loop-subtitle">知识吸收<br>深度理解</span>
+                    </div>
+                    <!-- 箭头2 -->
+                    <div class="loop-arrow-wrapper">
+                        <svg class="loop-arrow-svg" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="loopGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#6b5b7b"/>
+                                    <stop offset="100%" stop-color="#c87d5c"/>
+                                </linearGradient>
+                            </defs>
+                            <path d="M4 24 L34 24" stroke="url(#loopGrad2)" stroke-width="3" stroke-linecap="round"/>
+                            <polygon points="34,24 25,17 25,31" fill="#c87d5c"/>
+                        </svg>
+                    </div>
+                    <!-- 输出节点 -->
+                    <div class="loop-node node-output-loop">
+                        <span class="loop-icon">📤</span>
+                        <span class="loop-title">输出</span>
+                        <span class="loop-subtitle">Tell China's<br>Story Well</span>
+                    </div>
+                    <!-- 箭头3 - 回到输入 -->
+                    <div class="loop-arrow-wrapper">
+                        <svg class="loop-arrow-svg" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="loopGrad3" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#c87d5c"/>
+                                    <stop offset="100%" stop-color="#3d8b7e"/>
+                                </linearGradient>
+                            </defs>
+                            <path d="M4 24 L34 24" stroke="url(#loopGrad3)" stroke-width="3" stroke-linecap="round"/>
+                            <polygon points="34,24 25,17 25,31" fill="#3d8b7e"/>
+                            <!-- 回环弧线标识 -->
+                            <text x="18" y="14" font-size="9" fill="#7b8a96" text-anchor="middle" font-weight="600">循环</text>
+                        </svg>
+                    </div>
+                </div>
+                <div class="phase-labels">
+                    <span class="phase-tag phase1">📘 阶段一：Understand China's Story</span>
+                    <span class="phase-tag phase2">📙 阶段二：Tell China's Story Well</span>
+                </div>
+                <div style="text-align:center;margin-top:14px;font-size:0.82rem;color:var(--text-muted);">
+                    两个递进阶段 · 形成<strong>"输入→内化→输出"</strong>完整学习闭环
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== 底部补充卡片 ==================== -->
+        <div class="grid-full">
+            <div class="card" style="text-align:center;padding:20px 24px;background:linear-gradient(135deg,#fafdfc 0%,#fdfaf6 100%);">
+                <div style="display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;">
+                    <span style="font-size:1.2rem;">🏫</span>
+                    <span style="font-weight:600;color:var(--primary);">对接湖北文旅数字化转型</span>
+                    <span style="color:var(--text-muted);">·</span>
+                    <span style="font-weight:600;color:var(--primary);">动漫专业复合人才培养</span>
+                    <span style="color:var(--text-muted);">·</span>
+                    <span style="font-weight:600;color:var(--primary);">厚植家国情怀 · 拓宽国际视野</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ==================== Chart.js 雷达图脚本 ==================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const ctx = document.getElementById('radarChart').getContext('2d');
+
+            new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: [
+                        '工具性',
+                        '人文性',
+                        '文旅数字化对接',
+                        '动漫复合人才',
+                        '英语交际能力',
+                        '家国情怀',
+                        '国际视野'
+                    ],
+                    datasets: [{
+                        label: '课程定位侧重',
+                        data: [5, 5, 4, 4, 5, 5, 4],
+                        backgroundColor: 'rgba(200, 125, 92, 0.18)',
+                        borderColor: '#c87d5c',
+                        borderWidth: 2.5,
+                        pointBackgroundColor: '#c87d5c',
+                        pointBorderColor: '#ffffff',
+                        pointBorderWidth: 2,
+                        pointRadius: 6,
+                        pointHoverRadius: 9,
+                        pointHoverBackgroundColor: '#a85d3d',
+                        pointHoverBorderColor: '#ffffff',
+                        pointHoverBorderWidth: 3,
+                        fill: true,
+                        tension: 0.15,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    plugins: {
+                        legend: {
+                            display: true,
+                            position: 'bottom',
+                            labels: {
+                                font: {
+                                    size: 13,
+                                    family: '"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif',
+                                    weight: '600',
+                                },
+                                color: '#5a6c7d',
+                                padding: 20,
+                                usePointStyle: true,
+                                pointStyleWidth: 10,
+                                pointStyleHeight: 10,
+                            }
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(44,62,80,0.92)',
+                            titleFont: {
+                                size: 14,
+                                family: '"PingFang SC","Microsoft YaHei",sans-serif',
+                                weight: '700',
+                            },
+                            bodyFont: {
+                                size: 13,
+                                family: '"PingFang SC","Microsoft YaHei",sans-serif',
+                            },
+                            padding: 14,
+                            cornerRadius: 8,
+                            displayColors: true,
+                            callbacks: {
+                                label: function(context) {
+                                    const rawValue = context.raw;
+                                    const maxVal = 5;
+                                    const percentage = Math.round((rawValue / maxVal) * 100);
+                                    const stars = '★'.repeat(rawValue) + '☆'.repeat(maxVal - rawValue);
+                                    return `侧重评分：${rawValue}/5 (${percentage}%)  ${stars}`;
+                                }
+                            }
+                        },
+                    },
+                    scales: {
+                        r: {
+                            beginAtZero: true,
+                            min: 0,
+                            max: 5,
+                            ticks: {
+                                stepSize: 1,
+                                display: true,
+                                backdropColor: 'transparent',
+                                font: {
+                                    size: 11,
+                                    family: '"PingFang SC","Microsoft YaHei",sans-serif',
+                                },
+                                color: '#7b8a96',
+                                callback: function(value) {
+                                    return value;
+                                }
+                            },
+                            pointLabels: {
+                                font: {
+                                    size: 12.5,
+                                    family: '"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif',
+                                    weight: '600',
+                                },
+                                color: '#2c3e50',
+                                padding: 16,
+                            },
+                            grid: {
+                                color: 'rgba(180,175,165,0.25)',
+                                lineWidth: 1,
+                            },
+                            angleLines: {
+                                color: 'rgba(180,175,165,0.3)',
+                                lineWidth: 1,
+                            },
+                            backgroundColor: 'rgba(248,246,242,0.4)',
+                        }
+                    },
+                    animation: {
+                        duration: 1200,
+                        easing: 'easeInOutQuart',
+                    },
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
